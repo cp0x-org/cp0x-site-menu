@@ -6,15 +6,15 @@ The package has no dependencies. Its styles and the Space Mono font are inside t
 
 ## Install
 
-The package is published as a file attached to each [release](https://github.com/cp0x-org/cp0x-site-menu/releases) of this repository. Put the address of that file in `package.json`:
+The package is installed from this repository by version tag. Put this in `package.json`:
 
 ```json
 "dependencies": {
-  "@cp0x/site-menu": "https://github.com/cp0x-org/cp0x-site-menu/releases/download/v0.1.0/cp0x-site-menu-0.1.0.tgz"
+  "@cp0x/site-menu": "github:cp0x-org/cp0x-site-menu#v0.1.0"
 }
 ```
 
-To take a new version, change the version in that address (both places) and install.
+To take a new version, change the tag and install. The repository is public, so no token is needed.
 
 ## Use
 
@@ -104,12 +104,13 @@ npm run build     # dist/
 
 ## Releasing
 
-1. Set the new version in `package.json` and commit.
-2. `npm pack` checks types, runs the tests, builds and writes `cp0x-site-menu-<version>.tgz`.
-3. `git tag v<version> && git push origin main v<version>`
-4. `gh release create v<version> cp0x-site-menu-<version>.tgz --title v<version>`
+A version tag holds the built package, not the sources; `main` holds the sources only.
 
-Interfaces then change the version in the address of the package and install.
+1. Set the new version in `package.json`, commit and push `main`.
+2. `./release.sh` checks types, runs the tests, builds, and tags `v<version>` on a commit that holds the built package.
+3. `git push origin v<version>`
+
+Interfaces then change the tag in their `package.json` and install.
 
 ## Licence
 
