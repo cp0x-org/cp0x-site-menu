@@ -1,0 +1,46 @@
+{
+  "name": "@cp0x/site-menu",
+  "version": "0.1.0",
+  "description": "The top menu of cp0x.com as a custom element, the same in the site and in every cp0x interface",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {"type": "git", "url": "git+https://github.com/cp0x-org/cp0x-site-menu.git"},
+  "files": ["dist", "NOTICE", "OFL.txt"],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {"*": {"data": ["./dist/menu.d.ts"], "react": ["./dist/react.d.ts"]}},
+  "sideEffects": ["./dist/index.js"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data": {
+      "types": "./dist/menu.d.ts",
+      "import": "./dist/data.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "check-ts": "tsc --noEmit",
+    "prepack": "npm run check-ts && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "@types/react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {"optional": true}
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "jsdom": "27.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.2.2",
+    "vitest": "5.1.0"
+  }
+}
