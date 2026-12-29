@@ -37,6 +37,11 @@ export interface SiteMenuAttributes {
   "same-tab"?: boolean | "";
   /** Id of the header link to mark as the current page: deals, for_projects, reports, pi, delegations, staking. */
   current?: string;
+  /**
+   * Present: the short header for an interface: a link to cp0x.com, "Permissionless Interfaces" and
+   * "More". Absent: all the header links of the site.
+   */
+  compact?: boolean | "";
 }
 
 const CLOSE_DELAY_MS = 160;
@@ -184,7 +189,7 @@ function mobilePanel(menu: SiteMenu, onNavigate: () => void): HTMLElement {
 const Base = (typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 
 export class Cp0xSiteMenu extends Base {
-  static observedAttributes = ["locale", "origin", "icon-base", "mobile-below", "same-tab", "current"];
+  static observedAttributes = ["locale", "origin", "icon-base", "mobile-below", "same-tab", "current", "compact"];
 
   #root = this.attachShadow({mode: "open"});
   #media: MediaQueryList | undefined;
@@ -224,7 +229,7 @@ export class Cp0xSiteMenu extends Base {
 
   get #menu(): SiteMenu {
     const locale = this.getAttribute("locale") ?? document.documentElement.lang;
-    return siteMenu(locale || undefined, {origin: this.getAttribute("origin") ?? undefined, iconBase: this.getAttribute("icon-base") ?? undefined});
+    return siteMenu(locale || undefined, {origin: this.getAttribute("origin") ?? undefined, iconBase: this.getAttribute("icon-base") ?? undefined, compact: this.hasAttribute("compact")});
   }
 
   #watchWidth() {

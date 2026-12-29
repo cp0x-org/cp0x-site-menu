@@ -10,7 +10,7 @@ The package is installed from this repository by version tag. Put this in `packa
 
 ```json
 "dependencies": {
-  "@cp0x/site-menu": "github:cp0x-org/cp0x-site-menu#v0.1.0"
+  "@cp0x/site-menu": "github:cp0x-org/cp0x-site-menu#v0.2.0"
 }
 ```
 
@@ -40,7 +40,7 @@ The header must be a flex row and a positioned box (`position: relative` or `sti
 import "@cp0x/site-menu";
 import type {} from "@cp0x/site-menu/react"; // JSX types of the element
 
-<cp0x-site-menu locale={locale} mobile-below={1199} />
+<cp0x-site-menu locale={locale} compact />
 ```
 
 With `AppShell` of `@cp0x/pi-ui`, pass the element as `menu`.
@@ -69,6 +69,7 @@ All are optional. Changing one redraws the menu.
 | `origin` | `https://cp0x.com` | Where the site's own pages live. The site itself passes `""` for relative links. |
 | `icon-base` | `<origin>/uploads/icons/` | Folder of the panel icons, with the trailing slash. |
 | `same-tab` | absent | Present: the site's own pages open in the same tab, as on the site. Absent: they open in a new tab, so an interface keeps its state. Links that leave cp0x.com always open in a new tab. |
+| `compact` | absent | Present: the short header for an interface, which has little room next to its own controls: a link to cp0x.com named "cp0x", "Permissionless Interfaces" and "More". Absent: all the header links of the site. The panel is the same either way. |
 | `current` | none | Id of the header link to mark as the current page: `deals`, `for_projects`, `reports`, `pi`, `delegations`, `staking`. |
 
 The page can set three custom properties on the element or above it: `--cp0x-menu-font` (the panel's text face; the page's own by default), `--cp0x-menu-header-h` (header height, `64px`; the panel never grows past the screen under it) and `--cp0x-menu-z` (layer of the phone drawer, `40`).

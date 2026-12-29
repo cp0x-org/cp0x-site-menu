@@ -71,6 +71,14 @@ describe("<cp0x-site-menu> on a wide screen", () => {
     expect(link("Permissionless Interfaces")?.getAttribute("target")).toBe("_blank");
   });
 
+  it("draws the short header when compact: cp0x, Permissionless Interfaces, More", () => {
+    const {root, one} = mount(1280, {compact: "", locale: "ru"});
+    const links = [...root.querySelectorAll("nav a")];
+    expect(links.map((anchor) => anchor.textContent)).toEqual(["cp0x", "Интерфейсы"]);
+    expect(links.map((anchor) => anchor.getAttribute("href"))).toEqual(["https://cp0x.com/ru", "https://pi.cp0x.com"]);
+    expect(one(".more-menu").querySelectorAll("a.more-menu__link").length).toBe(25);
+  });
+
   it("follows the locale attribute, the page language by default", () => {
     document.documentElement.lang = "ru";
     const {menu, one} = mount(1280);

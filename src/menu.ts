@@ -9,6 +9,7 @@ import {
   EXPLORE_SUBTITLE,
   EXPLORE_TITLE,
   MORE_LABEL,
+  SITE_HOME,
   SITE_LINKS,
   type SiteMenuEntry,
   type SiteMenuLanguage,
@@ -22,6 +23,11 @@ export interface SiteMenuOptions {
   origin?: string;
   /** Folder of the menu icons, with the trailing slash. Default: `<origin>/uploads/icons/`. */
   iconBase?: string;
+  /**
+   * The short header for an interface, which has little room next to its own controls: a link to
+   * cp0x.com and "Permissionless Interfaces" before "More". The panel is the same.
+   */
+  compact?: boolean;
 }
 
 export interface SiteMenuLink {
@@ -79,7 +85,7 @@ export function siteMenu(locale?: string, options: SiteMenuOptions = {}): SiteMe
 
   return {
     language,
-    links: SITE_LINKS.map(link),
+    links: (options.compact ? [SITE_HOME, ...SITE_LINKS.filter((entry) => entry.id === "pi")] : SITE_LINKS).map(link),
     more: text(MORE_LABEL),
     explore: {
       title: text(EXPLORE_TITLE),

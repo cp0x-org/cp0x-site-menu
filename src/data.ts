@@ -22,6 +22,9 @@ export interface SiteMenuSection {
   items: SiteMenuEntry[];
 }
 
+/** The link to the site itself, the first header link of the compact menu. */
+export const SITE_HOME: SiteMenuEntry = {id: "site", title: "cp0x", path: "/"};
+
 /** The header links before "More", in the site's order. */
 export const SITE_LINKS: SiteMenuEntry[] = [
   {
