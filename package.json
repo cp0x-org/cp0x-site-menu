@@ -42,12 +42,6 @@
       "types": "./dist/react.d.ts"
     }
   },
-  "scripts": {
-    "build": "vite build && tsc -p tsconfig.build.json",
-    "test": "vitest run",
-    "check-ts": "tsc --noEmit",
-    "prepack": "npm run check-ts && npm test && npm run build"
-  },
   "peerDependencies": {
     "@types/react": ">=18"
   },
@@ -55,12 +49,5 @@
     "@types/react": {
       "optional": true
     }
-  },
-  "devDependencies": {
-    "@types/react": "19.2.18",
-    "jsdom": "27.0.0",
-    "typescript": "5.9.3",
-    "vite": "8.2.2",
-    "vitest": "5.1.0"
   }
 }
